@@ -13,4 +13,8 @@ const pool = mysql.createPool({
   connectionLimit: 5,
 });
 
+export async function closeDb() {
+  await pool.end();
+}
+
 export const db = drizzle({ client: pool });
