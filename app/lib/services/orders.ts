@@ -30,7 +30,7 @@ function toCents(price: string): bigint {
 
 export async function createOrder(request: OrderRequest) {
   if (!Number.isSafeInteger(request.customerId)
-    || request.customerId <= 0 
+    || request.customerId <= 0
     || !Array.isArray(request.items)
     || request.items.length === 0) {
     throw new Error("Invalid order request.");
