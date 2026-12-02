@@ -28,7 +28,7 @@ export async function getOrders() {
 
 // Retrieve one order with customer information.
 export async function getOrderById(id: number) {
-  const order = await db
+  const [order] = await db
     .select({ 
  
       id: orders.id,
@@ -45,7 +45,7 @@ export async function getOrderById(id: number) {
     .where(eq(orders.id, id))
     .limit(1);
 
-    if (!order || order.length === 0) return null;
+    if (!order) return null;
     
     const items = await db
       .select({
