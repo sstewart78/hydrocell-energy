@@ -7,6 +7,7 @@ import {
   timestamp,
   mysqlEnum,
   index,
+  boolean,
 } from "drizzle-orm/mysql-core";
 
 export const products = mysqlTable("products", {
@@ -99,3 +100,35 @@ export const orderItems = mysqlTable("order_items", {
   index("order_items_order_idx").on(table.orderId),
   index("order_items_product_idx").on(table.productId),
 ]);
+
+export const adminUsers = mysqlTable("admin_users", {
+  id: int("id").primaryKey().autoincrement(),
+  
+  email: varchar("email", { length: 255 }).notNull().unique(),
+  
+  passwordHash: varchar("password_hash", { length: 255 }).notNull(),
+
+  name: varchar("name", { length: 150 }).notNull(),
+  
+  active: boolean("is_active").notNull().default(true),
+
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const adminSessions = mysqlTable("admin_sessions", {
+  // SHA-256 hash of the session token, not the token itself.
+  tokenHash: varchar("token_hash", { length: 64 })
+    .primaryKey(),
+
+  adminId: int("admin_id")
+    .notNull()
+    .references(() => adminUsers.id, {
+      onDelete: "cascade",
+    }),
+
+  expiresAt: timestamp("expires_at").notNull(),
+
+  createdAt: timestamp("created_at")
+    .defaultNow()
+    .notNull(),
+});
