@@ -1,19 +1,13 @@
 
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { logoutAction } from "@/app/lib/auth/actions";
 
 export default function AdminLayout({
   children,
 }: {
   children: ReactNode;
 }) {
-  // Temporary development-only protection.
-  // Replace with authentication before deployment.
-  if (process.env.NODE_ENV !== "development") {
-    notFound();
-  }
-
   return (
     <div className="min-h-screen bg-slate-950 text-white">
       <header className="border-b border-slate-800 px-6 py-5">
@@ -25,9 +19,11 @@ export default function AdminLayout({
             </span>
           </Link>
 
-          <span className="rounded bg-amber-500/10 px-3 py-1 text-xs text-amber-300">
-            Development Only
-          </span>
+          <form action={logoutAction}>
+            <button type="submit" className="rounded-lg border border-slate-700 px-4 py-2 text-sm hover:bg-slate-800">
+              Sign Out
+            </button>
+          </form>
         </div>
       </header>
 
