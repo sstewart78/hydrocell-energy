@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 
 import { db } from "@/app/lib/db";
 import { adminUsers, adminSessions } from "@/app/lib/db/schema";
+import { connection } from "next/server";
 
 export const SESSION_COOKIE = "hydrocell_admin_session";
 export const SESSION_AGE = 60 * 60 * 8; // 8 hours
@@ -29,6 +30,9 @@ export async function createSession(adminId: number) {
 }
   
 export async function getCurrentAdmin() {
+  // Session validation must happen at request time
+  await connection();
+  
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
 
   if (!token || !/^[a-f0-9]{64}$/.test(token)) {
