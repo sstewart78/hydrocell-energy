@@ -8,9 +8,12 @@ import {
   orderItems, 
   products 
 } from '@/app/lib/db/schema';
+import { requireAdmin } from "@/app/lib/auth/session";
 
 // Retrieve orders with their customer information.
 export async function getOrders() {
+  await requireAdmin();
+
   return db.select({
     id: orders.id,
     status: orders.status,
@@ -28,6 +31,8 @@ export async function getOrders() {
 
 // Retrieve one order with customer information.
 export async function getOrderById(id: number) {
+  await requireAdmin();
+  
   const [order] = await db
     .select({ 
  
